@@ -30,6 +30,8 @@ std::string LoanManager::checkoutBook(const std::string& isbn,
 
     loans_.emplace_back(loan_id, isbn, member_id, date);
 
+    member->addLoan(loan_id);
+
     //           so canBorrow() limit is permanently unenforced
     return loan_id;
 }
