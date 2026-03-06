@@ -28,7 +28,7 @@ bool Member::isExpired() const {
 }
 
 std::string Member::getDisplayName() const {
-    return last_name_ + first_name_;
+    return first_name_ + " " + last_name_;
 }
 
 std::string Member::getMembershipStatus() const {
