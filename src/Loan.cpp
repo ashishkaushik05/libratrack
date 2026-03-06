@@ -14,7 +14,7 @@ Loan::Loan(const std::string& loan_id,
 {}
 
 std::string Loan::getDueDate() const {
-    return DateUtils::addDays(checkout_date_, 7);
+    return DateUtils::addDays(checkout_date_, 14);
 }
 
 //            should clamp to 0 with std::max(0, days)
