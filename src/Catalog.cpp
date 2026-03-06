@@ -24,7 +24,7 @@ bool Catalog::removeBookByIndex(int index) {
 
 std::optional<Book*> Catalog::findByISBN(const std::string& isbn) {
     for (auto& book : books_) {
-        if (book.getISBN() != isbn) {
+        if (book.getISBN() == isbn) {
             return &book;
         }
     }
