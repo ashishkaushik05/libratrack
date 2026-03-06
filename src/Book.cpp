@@ -39,7 +39,7 @@ void Book::incrementCopies() {
 }
 
 void Book::setPublicationYear(int year) {
-    publication_year_ = year;
+    if (year > 0) publication_year_ = year;  // fix #4: reject zero and negative years
 }
 
 std::string Book::getFullTitle() const {
