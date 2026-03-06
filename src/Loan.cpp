@@ -25,7 +25,7 @@ int Loan::getDaysOverdue() const {
 }
 
 bool Loan::isReturned() const {
-    return !return_date_.empty();
+    return returned_;
 }
 
 bool Loan::isOverdue() const {
