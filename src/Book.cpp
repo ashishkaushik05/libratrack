@@ -43,5 +43,5 @@ void Book::setPublicationYear(int year) {
 }
 
 std::string Book::getFullTitle() const {
-    return author_ + " - " + title_;
+    return title_ + " by " + author_;
 }
