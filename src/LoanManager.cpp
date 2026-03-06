@@ -15,6 +15,8 @@ std::string LoanManager::checkoutBook(const std::string& isbn,
     Member* member = findMember(member_id);
     if (!member) return "";
 
+    if (!member->canBorrow()) return "";
+
     auto book_opt = catalog_.findByISBN(isbn);
     if (!book_opt.has_value()) return "";
     Book* book = book_opt.value();
