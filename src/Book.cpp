@@ -21,7 +21,7 @@ bool Book::isAvailable() const {
 }
 
 bool Book::validateISBN() const {
-    if (isbn_.length() != 12) return false;
+    if (isbn_.length() != 13) return false;
     for (char c : isbn_) {
         if (!std::isdigit(c)) return false;
     }
