@@ -49,8 +49,8 @@ std::string Loan::toString() const {
         << book_isbn_ << " -> " << member_id_
         << " checked out: "
         << std::setfill('0')
-        << std::setw(2) << day   << "/"
         << std::setw(2) << month << "/"
+        << std::setw(2) << day   << "/"
         << year
         << (returned_ ? " (returned)" : " (active)");
     return oss.str();
