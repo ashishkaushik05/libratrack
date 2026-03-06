@@ -29,7 +29,7 @@ bool Book::validateISBN() const {
 }
 
 void Book::decrementCopies() {
-    --copies_available_;
+    if (copies_available_ > 0) --copies_available_;  // fix #3: clamp at 0
 }
 
 void Book::incrementCopies() {
