@@ -2,6 +2,7 @@
 #include "DateUtils.h"
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
 
 Loan::Loan(const std::string& loan_id,
            const std::string& book_isbn,
@@ -21,7 +22,7 @@ std::string Loan::getDueDate() const {
 int Loan::getDaysOverdue() const {
     std::string due = getDueDate();
     std::string ref = returned_ ? return_date_ : DateUtils::today();
-    return DateUtils::daysBetween(due, ref);
+    return std::max(0, DateUtils::daysBetween(due, ref));
 }
 
 bool Loan::isReturned() const {
