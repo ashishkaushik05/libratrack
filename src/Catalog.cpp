@@ -1,4 +1,5 @@
 #include "Catalog.h"
+#include "DateUtils.h"
 #include <algorithm>
 #include <cctype>
 
@@ -9,11 +10,23 @@ void Catalog::addBook(const Book& book) {
 bool Catalog::removeBook(const std::string& isbn) {
     for (int i = 0; i < static_cast<int>(books_.size()); ++i) {
         if (books_[i].getISBN() == isbn) {
-            books_.erase(books_.begin() + i + 1);
+            // Cancel any active (not yet returned) loans for this book.
+            if (loans_) {
+                for (auto& loan : *loans_) {
+                    if (!loan.isReturned() && loan.getBookISBN() == isbn) {
+                        loan.markReturned(DateUtils::today());
+                    }
+                }
+            }
+            books_.erase(books_.begin() + i);  // fix: was +1 (erased wrong element)
             return true;
         }
     }
     return false;
+}
+
+void Catalog::registerLoanStore(std::vector<Loan>& loans) {
+    loans_ = &loans;
 }
 
 bool Catalog::removeBookByIndex(int index) {
@@ -24,7 +37,7 @@ bool Catalog::removeBookByIndex(int index) {
 
 std::optional<Book*> Catalog::findByISBN(const std::string& isbn) {
     for (auto& book : books_) {
-        if (book.getISBN() != isbn) {
+        if (book.getISBN() == isbn) {  // fix: was != (returned wrong book)
             return &book;
         }
     }

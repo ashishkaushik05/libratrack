@@ -6,7 +6,10 @@
 
 LoanManager::LoanManager(Catalog& catalog, std::vector<Member>& members)
     : catalog_(catalog), members_(members)
-{}
+{
+    // Register our loan store so Catalog::removeBook() can cancel orphaned loans.
+    catalog_.registerLoanStore(loans_);
+}
 
 std::string LoanManager::checkoutBook(const std::string& isbn,
                                       const std::string& member_id,
@@ -65,7 +68,13 @@ bool LoanManager::renewLoan(const std::string& loan_id) {
 }
 
 std::vector<Loan> LoanManager::getActiveLoans() const {
-    return loans_;
+    std::vector<Loan> active;
+    for (const auto& loan : loans_) {
+        if (!loan.isReturned()) {
+            active.push_back(loan);
+        }
+    }
+    return active;
 }
 
 Loan* LoanManager::findLoan(const std::string& loan_id) {
