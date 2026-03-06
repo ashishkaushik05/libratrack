@@ -24,7 +24,7 @@ bool Member::canBorrow() const {
 
 bool Member::isExpired() const {
     std::string today = DateUtils::today();
-    return DateUtils::daysBetween(today, expiry_date_) < 0;
+    return DateUtils::daysBetween(today, expiry_date_) > 0;
 }
 
 std::string Member::getDisplayName() const {
@@ -33,6 +33,7 @@ std::string Member::getDisplayName() const {
 
 std::string Member::getMembershipStatus() const {
     if (!is_active_) return "Inactive";
+    if (isExpired()) return "Expired";
     return "Active";
 }
 
